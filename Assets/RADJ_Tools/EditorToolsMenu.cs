@@ -11,6 +11,12 @@ namespace RADJ_Tools
             FolderStructureSetup.InitialiseWindow();
             Debug.Log("ProjectFileSetupTool");
         }
-
+        
+        [MenuItem("RADTools/Project/Git")]
+        public static void InitialiseGitWindow()
+        {
+            GitWindow.InitialiseWindow();
+            Debug.Log("GitWindow");
+        }
     }
 }
