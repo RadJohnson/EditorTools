@@ -41,6 +41,8 @@ namespace RADJ_Tools
         private bool includeConceptArt = true;
         private bool includeTechnicalDocs = true;
 
+        //For use in built projects to allow for new files ot be added to the game when built 
+        private bool includeStreamingAssets = true;
 
         public static void InitialiseWindow()
         {
@@ -124,8 +126,12 @@ namespace RADJ_Tools
             includeDesignDocumentation = EditorGUILayout.ToggleLeft("Design Documentation", includeDesignDocumentation);
             includeConceptArt = EditorGUILayout.ToggleLeft("Concept Art", includeConceptArt);
             includeTechnicalDocs = EditorGUILayout.ToggleLeft("Technical Docs", includeTechnicalDocs);
-
-
+            
+            GUILayout.Space(5);
+            
+            GUILayout.Label("StreamingAssets", EditorStyles.boldLabel);
+            includeStreamingAssets = EditorGUILayout.ToggleLeft("StreamingAssets", includeStreamingAssets);
+            
             GUILayout.EndScrollView();
 
             if (window)
@@ -150,7 +156,7 @@ namespace RADJ_Tools
             // Parent folders (Code, Art, ...) are created automatically by
             // Directory.CreateDirectory whenever at least one child is selected.
             var directoriesToCreate = new List<string>();
-            
+
             if (includeScripts) directoriesToCreate.Add("Code/Scripts");
             if (includeShaders) directoriesToCreate.Add("Code/Shaders");
             if (includeScriptableObjects) directoriesToCreate.Add("Code/ScriptableObjects");
